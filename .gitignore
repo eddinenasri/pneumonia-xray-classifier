@@ -1,0 +1,16 @@
+# environment
+.venv/
+__pycache__/
+
+# data and archives
+chest_xray/
+data/
+archive/
+*.zip
+
+# training outputs
+outputs/
+*.pth
+
+# old script 
+train_model.py
