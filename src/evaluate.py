@@ -78,8 +78,8 @@ def plot_curves(history_path, path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data_dir", default="data/chest_xray")
-    parser.add_argument("--out_dir", default="outputs")
-    parser.add_argument("--assets_dir", default="assets")
+    parser.add_argument("--out_dir", default="results/outputs")
+    parser.add_argument("--assets_dir", default="results/assets")
     parser.add_argument("--threshold", type=float, default=0.5)
     args = parser.parse_args()
     os.makedirs(args.assets_dir, exist_ok=True)

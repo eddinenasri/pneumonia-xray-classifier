@@ -68,7 +68,7 @@ def run_epoch(model, loader, criterion, device, optimizer=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data_dir", default="data/chest_xray")
-    parser.add_argument("--out_dir", default="outputs")
+    parser.add_argument("--out_dir", default="results/outputs")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--batch_size", type=int, default=32)

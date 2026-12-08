@@ -43,7 +43,41 @@ The final model is evaluated on the held-out test set with:
 
 ## Results
 
-*Coming soon: test metrics, confusion matrix, ROC curve and Grad-CAM visualizations.*
+All metrics are measured on the held-out test set (624 images: 234 NORMAL, 390 PNEUMONIA), which was used only once, after training. 95% confidence intervals come from 1,000 bootstrap resamples.
+
+| Metric | Value | 95% CI |
+|---|---|---|
+| Accuracy | 0.880 | [0.856, 0.905] |
+| Recall (sensitivity) | 0.992 | [0.982, 1.000] |
+| Specificity | 0.692 | [0.633, 0.755] |
+| Precision | 0.843 | [0.812, 0.878] |
+| F1 | 0.912 | [0.893, 0.933] |
+| ROC-AUC | 0.979 | [0.968, 0.988] |
+
+Baseline: always predicting PNEUMONIA gives 0.625 accuracy.
+
+**What the model does well:** it misses almost no pneumonia cases (3 out of 390), and it ranks patients very well: in 97.9% of random sick/healthy pairs, the sick patient gets the higher score.
+
+**Where it fails:** nearly all errors are false alarms. 72 of the 234 healthy X-rays are flagged as pneumonia. Since ranking is strong (AUC 0.98) but specificity is low at the default 0.5 threshold, the issue is mostly where the threshold sits for this test data, not the model's ability to separate the classes.
+
+**Validation vs. test:** the model reaches about 99% accuracy on the validation set (unseen patients from the training folder) but 88% on the test set. The test folder comes from a slightly different distribution than the training folder, a known property of this dataset, and the model's scores for healthy patients shift upward on it.
+
+<p float="left">
+  <img src="results/assets/confusion_matrix.png" width="48%" />
+  <img src="results/assets/roc_curve.png" width="45%" />
+</p>
+
+Training and validation loss per epoch (the saved model is the epoch with the lowest validation loss):
+
+<img src="assets/training_curves.png" width="60%" />
+
+## Limitations
+
+- **Distribution shift:** performance drops from validation to test, mostly through false alarms (specificity 0.69). A model like this needs evaluation on data from the setting where it would actually be used.
+- **Untuned threshold:** the default 0.5 threshold was kept. Choosing a better trade-off between missed cases and false alarms would need data resembling deployment conditions; tuning it on the test set would make the reported results optimistic.
+- **Narrow data:** all images are pediatric X-rays from a single hospital, so performance on adults or other hospitals is unknown.
+- **Small test set:** 234 normal images only, hence the wide confidence interval on specificity.
+- **Not a medical device:** this is a DL project.
 
 ## How to run
 
