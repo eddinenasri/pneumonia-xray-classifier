@@ -69,7 +69,7 @@ Baseline: always predicting PNEUMONIA gives 0.625 accuracy.
 
 Training and validation loss per epoch (the saved model is the epoch with the lowest validation loss):
 
-<img src="assets/training_curves.png" width="60%" />
+<img src="results/assets/training_curves.png" width="60%" />
 
 ## Limitations
 
@@ -78,6 +78,20 @@ Training and validation loss per epoch (the saved model is the epoch with the lo
 - **Narrow data:** all images are pediatric X-rays from a single hospital, so performance on adults or other hospitals is unknown.
 - **Small test set:** 234 normal images only, hence the wide confidence interval on specificity.
 - **Not a medical device:** this is a DL project.
+
+### Where the model looks (Grad-CAM)
+
+Grad-CAM highlights the image regions whose features contributed most to the model's decision. Top row: original X-ray. Bottom row: evidence for the predicted class (red = strongest within each image).
+
+<img src="results/assets/gradcam.png" width="90%" />
+
+How to read them: X-rays are displayed facing the patient, so the patient's right is on the image's left (the "R" marker). Air-filled lungs appear dark; pneumonia fills the air spaces with fluid, which shows as whiter, hazy areas.
+
+- **Correct pneumonia:** the evidence sits on the patient's right lung, which is visibly hazier than the dark lungs of the normal examples, consistent with a consolidation. Some heat also falls outside the body along the image border.
+- **Correct normal:** part of the evidence comes from clear upper lung, but most of it comes from the bottom of the image, around the diaphragm and upper abdomen, outside the lungs. The model may rely on features unrelated to the lungs, a possible shortcut worth investigating.
+- **False positive:** the evidence for pneumonia concentrates in the patient's left lower lung, along the heart border and near the diaphragm, where overlapping structures appear denser.
+
+These are individual examples, not a systematic analysis.
 
 ## How to run
 
